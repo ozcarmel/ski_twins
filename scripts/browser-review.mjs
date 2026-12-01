@@ -5,6 +5,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {articlesEN} from '../articles.js';
 import {copy} from '../i18n.js';
+import {INSTAGRAM_URL} from '../social.mjs';
 import {planURL} from '../trip-links.mjs';
 import {PROFILE} from '../planner.mjs';
 import {catalog} from '../resorts.mjs';
@@ -58,6 +59,22 @@ try{
   await page.close();
  }
  const page=await pageFor(1280,1000);
+ await check('Bilingual brand, metadata and verified-only Instagram link',async()=>{
+  for(const lang of ['he','en']){
+   await page.goto(url+'?lang='+lang);
+   assert.equal(await page.title(),copy[lang].pageTitle);
+   assert.equal(clean(await page.locator('#hero-title').innerText()),copy[lang].slogan);
+   assert.ok(clean(await page.locator('.header .brand').innerText()).includes(copy[lang].brand));
+   assert.equal(await page.locator('meta[name=description]').getAttribute('content'),copy[lang].pageDescription);
+   assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'),copy[lang].pageTitle);
+   assert.equal(await page.locator('meta[property="og:site_name"]').getAttribute('content'),'Family Ski Club');
+   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://ozcarmel.github.io/ski_twins/');
+   const instagram=page.locator('.social-channels').getByText('Instagram',{exact:true}).locator('..');
+   if(INSTAGRAM_URL){assert.equal(await instagram.getAttribute('href'),INSTAGRAM_URL);assert.equal(await instagram.getAttribute('rel'),'noopener noreferrer');}
+   else{assert.equal(await instagram.getAttribute('href'),null);assert.ok(clean(await instagram.innerText()).includes(copy[lang].instagramPending));}
+  }
+  await page.goto(url+'?lang=he');
+ });
  await check('Budget edits and language switching retain values',async()=>{
   assert.equal(clean(await page.locator('#group-total').innerText()),'€4,060');
   await page.locator('#budget-people').fill('5');assert.equal(clean(await page.locator('#group-total').innerText()),'€4,835');
@@ -89,7 +106,7 @@ try{
   if(await page.locator('html').getAttribute('lang')!==lang)await page.locator('.header [data-language]').click();
   await check(`${lang} budget download`,async()=>{
    const pending=page.waitForEvent('download');await page.locator('#save-budget').click();const download=await pending;
-   const name=download.suggestedFilename();assert.equal(name,`ski-twins-trip-plan-${lang}.txt`);await download.saveAs(path.join(out,name));
+   const name=download.suggestedFilename();assert.equal(name,`family-ski-club-trip-plan-${lang}.txt`);await download.saveAs(path.join(out,name));
    const content=clean(await fs.readFile(path.join(out,name),'utf8'));assert.ok(content.includes('€4,060'));assert.ok(content.includes(copy[lang].downloadTitle));
   });
  }

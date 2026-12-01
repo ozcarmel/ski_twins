@@ -1,6 +1,6 @@
-# Ski Twins / סקי עם התאומים
+# Family Ski Club / מועדון הסקי המשפחתי
 
-Ski and snowboard travel by Liron and Oz Carmel. Destination planning guides, rental and accommodation tips, and an interactive DIY trip budget.
+Family-focused ski and snowboard travel by Liron and Oz Carmel. Two independent resort discovery engines, destination planning guides, rental and accommodation tips, and an interactive DIY trip budget.
 
 **Live website:** https://ozcarmel.github.io/ski_twins/
 
@@ -77,4 +77,12 @@ The planner reserves arrival and departure days, with exact ski/rest-day counts.
 
 Plan sharing uses native sharing where supported, clipboard copy otherwise, and a selectable-link fallback. Profile values are stored in the URL fragment (not the HTTP query); shared links include group composition, child ages, dates and budget. No profile persistence or third-party analytics was added. A copied plan is a snapshot of planner inputs, not subsequent standalone-calculator edits. All imported profiles are validated. Plain guide links prefill a destination without inventing dates.
 
-Search engines can discover the static guides, but indexing and ranking are not guaranteed. Submit the sitemap in an owner-verified Google Search Console property when available. Because this is a GitHub project site, a robots.txt inside `/ski_twins/` would not control the origin; none is added. Social accounts still need real account URLs supplied by the owners. No paid campaigns or external messages were started.
+Search engines can discover the static guides, but indexing and ranking are not guaranteed. Submit the sitemap in an owner-verified Google Search Console property when available. Because this is a GitHub project site, a robots.txt inside `/ski_twins/` would not control the origin; none is added. Social profile URLs must be owner-verified before publishing. Instagram is intentionally inactive until its exact handle and ownership are confirmed; `social.mjs` contains the activation setting. Facebook and TikTok remain coming soon. No paid campaigns or external messages were started.
+
+## Family Ski Club branding review
+
+- Hebrew: מועדון הסקי המשפחתי — כל המשפחה. הרפתקה אחת.
+- English: Family Ski Club — One family. One adventure.
+- Public repository path, canonical URL, guide URLs, saved language preference key and all planner and calculator formulas are intentionally unchanged.
+- Instagram: leave `INSTAGRAM_URL` in `social.mjs` as `null` until the owner verifies the exact profile URL. Then set it to the full HTTPS profile URL; the social section renders a secure link in either language. Do not guess a handle.
+- Review in Codex: run `npm ci`, `npm test`, `npm run build`, `npm run test:browser`; inspect Hebrew/English home and guide layouts, mobile brand fit, language-dependent metadata, unchanged engine results and budget totals, plan download branding and the pending Instagram state. Run `git diff --check` and `git status --short` after the build; compare generated guides and investigate any unrelated regeneration drift before merging.
